@@ -325,7 +325,7 @@ const hero: Spec[] = [
   },
 ];
 
-const COUNT = Number(process.env.SEED_COUNT ?? 534); // generated test profiles (plus the 4 named demo accounts)
+const COUNT = Number(process.env.SEED_COUNT || 534); // generated test profiles (plus the 4 named demo accounts)
 const specs = [...hero, ...Array.from({ length: COUNT }, (_, i) => randomPerson(i))];
 const ids: Record<string, string> = {};
 for (const s of specs) ids[s.email] = randomUUID();

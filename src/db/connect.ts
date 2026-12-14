@@ -20,7 +20,7 @@ export async function connect() {
   const { PGlite } = await import("@electric-sql/pglite");
   const { drizzle } = await import("drizzle-orm/pglite");
   const { migrate } = await import("drizzle-orm/pglite/migrator");
-  const client = new PGlite(process.env.PGLITE_DIR ?? "./.pglite");
+  const client = new PGlite(process.env.PGLITE_DIR || "./.pglite");
   // same query API; typed as one driver so callers see a single type
   const db = drizzle(client, { schema }) as unknown as DB;
   return { db, migrate: () => migrate(db as never, { migrationsFolder: "drizzle" }), close: () => client.close() };
