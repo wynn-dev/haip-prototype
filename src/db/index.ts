@@ -17,7 +17,7 @@ function create(): DB {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { drizzle } = require("drizzle-orm/pglite");
   const g = globalThis as unknown as { __pglite?: unknown };
-  g.__pglite ??= new PGlite(process.env.PGLITE_DIR ?? "./.pglite");
+  g.__pglite ??= new PGlite(process.env.PGLITE_DIR || "./.pglite");
   return drizzle(g.__pglite, { schema }) as DB;
 }
 
